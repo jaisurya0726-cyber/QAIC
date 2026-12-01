@@ -45,12 +45,18 @@ async function startServer() {
     // Generate optimized results based on mission parameters
     const fuelWeight = params?.fuelWeight || 0.4;
     const costWeight = params?.costWeight || 0.4;
+    const fuelMass = params?.fuelMass || 555000;
+    const payloadMass = params?.payloadMass || 7800;
+    const baseCost = params?.launchCost || 98.5;
+    const baseRisk = params?.riskScore || 2.4;
+    const deltaV = params?.deltaV || 9.4;
+
+    const classicalFuel = Math.max(50, Math.round((fuelMass * 0.0008 * (1 + deltaV / 20) - fuelWeight * 20) * 10) / 10);
+    const classicalCost = Math.max(10, Math.round((baseCost * (1 + costWeight * 0.15) + payloadMass * 0.001) * 10) / 10);
     
-    const classicalFuel = Math.round((450 - fuelWeight * 50) * 10) / 10;
-    const classicalCost = Math.round((120 - costWeight * 20) * 10) / 10;
-    
-    const quantumFuel = Math.round(classicalFuel * 0.88 * 10) / 10;
-    const quantumCost = Math.round(classicalCost * 0.91 * 10) / 10;
+    const quantumFuel = Math.max(40, Math.round(classicalFuel * 0.85 * 10) / 10);
+    const quantumCost = Math.max(8, Math.round(classicalCost * 0.89 * 10) / 10);
+    const quantumRisk = Math.max(0.5, Math.round(baseRisk * 0.65 * 10) / 10);
 
     res.json({
       success: true,
@@ -59,7 +65,7 @@ async function startServer() {
           objectiveValue: Math.round((classicalFuel * 0.5 + classicalCost * 0.5) * 100) / 100,
           fuelUsed: classicalFuel,
           cost: classicalCost,
-          risk: 2.4,
+          risk: baseRisk,
           executionTime: 342,
           iterations: 48,
           status: 'Converged'
@@ -103,7 +109,7 @@ async function startServer() {
           objectiveValue: Math.round((quantumFuel * 0.5 + quantumCost * 0.5) * 100) / 100,
           fuelUsed: quantumFuel,
           cost: quantumCost,
-          risk: 1.6,
+          risk: quantumRisk,
           executionTime: 890,
           quantumSpeedupFactor: 1.28
         },

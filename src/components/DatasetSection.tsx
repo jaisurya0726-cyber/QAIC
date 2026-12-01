@@ -1,19 +1,50 @@
 import React, { useState } from 'react';
-import { Database, Upload, FileSpreadsheet, Search, BarChart2, CheckCircle, RefreshCw } from 'lucide-react';
+import { Database, Upload, FileSpreadsheet, Search, BarChart2, CheckCircle, RefreshCw, Play, Sliders } from 'lucide-react';
 import { mockRockets, mockPayloads, mockLaunchWindows, mockTrajectories, mockConstraints } from '../data/mockData';
 import { isroHistoricalMissions } from '../data/isro_missions';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
 
-export const DatasetSection: React.FC = () => {
+interface DatasetSectionProps {
+  onRunOptimizationOnColumn?: (columnName: string) => void;
+}
+
+export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizationOnColumn }) => {
   const [activeTab, setActiveTab] = useState<'rockets' | 'payloads' | 'windows' | 'trajectories' | 'constraints' | 'isroMissions'>('rockets');
   const [searchTerm, setSearchTerm] = useState('');
   const [uploadSuccess, setUploadSuccess] = useState(false);
+  const [selectedColumn, setSelectedColumn] = useState<string | null>(null);
+  const [optimizationStatus, setOptimizationStatus] = useState<string | null>(null);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       setUploadSuccess(true);
       setTimeout(() => setUploadSuccess(false), 4000);
     }
+  };
+
+  const handleSelectColumn = (colName: string) => {
+    setSelectedColumn(colName);
+    setOptimizationStatus(null);
+  };
+
+  const handleExecuteColumnOptimization = () => {
+    if (!selectedColumn) return;
+    setOptimizationStatus(`Optimizing based on column: "${selectedColumn}"...`);
+    
+    // Smooth scroll to parameters / optimization section
+    const elem = document.getElementById('parameters');
+    if (elem) {
+      elem.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    if (onRunOptimizationOnColumn) {
+      onRunOptimizationOnColumn(selectedColumn);
+    }
+
+    setTimeout(() => {
+      setOptimizationStatus(`Successfully initialized QAOA optimization using dataset column "${selectedColumn}"!`);
+      setTimeout(() => setOptimizationStatus(null), 5000);
+    }, 1500);
   };
 
   const filteredRockets = mockRockets.filter(r => r.name.toLowerCase().includes(searchTerm.toLowerCase()) || r.agency.toLowerCase().includes(searchTerm.toLowerCase()));
@@ -39,11 +70,11 @@ export const DatasetSection: React.FC = () => {
           <div>
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-3">
               <Database className="w-3.5 h-3.5 text-blue-700" />
-              <span>Steps 1 & 2: Dataset Collection & Exploration</span>
+              <span>Steps 1 & 2: Dataset Collection & Column Selection Optimization</span>
             </div>
             <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Aerospace & Indian Launch Datasets</h2>
             <p className="text-slate-600 mt-2 text-sm max-w-2xl">
-              Inspect verified launch records, Indian historical ISRO missions from SDSC SHAR, rocket capabilities, and payload constraints.
+              Inspect verified launch records and historical ISRO missions. Click any column header in the tables below to select it and trigger targeted dataset optimization.
             </p>
           </div>
 
@@ -60,6 +91,44 @@ export const DatasetSection: React.FC = () => {
           <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center space-x-3 animate-fade-in">
             <CheckCircle className="w-5 h-5 text-emerald-600" />
             <span className="text-xs sm:text-sm font-semibold">Dataset uploaded and validated successfully! 120 new records ingested.</span>
+          </div>
+        )}
+
+        {/* Selected Column Optimization Action Banner */}
+        {selectedColumn && (
+          <div className="mb-6 p-4 rounded-2xl bg-indigo-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl border border-indigo-700 animate-fade-in">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-bold">
+                <Sliders className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xs text-cyan-300 font-mono">SELECTED DATASET COLUMN</div>
+                <div className="text-sm font-extrabold text-white">Target Attribute: "{selectedColumn}"</div>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-3">
+              <button
+                onClick={handleExecuteColumnOptimization}
+                className="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center space-x-2 shadow-lg transition-all cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-slate-950" />
+                <span>Run Optimization on Column</span>
+              </button>
+              <button
+                onClick={() => setSelectedColumn(null)}
+                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+        )}
+
+        {optimizationStatus && (
+          <div className="mb-6 p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 flex items-center space-x-3 shadow-sm">
+            <RefreshCw className="w-5 h-5 text-blue-700 animate-spin shrink-0" />
+            <span className="text-xs sm:text-sm font-semibold">{optimizationStatus}</span>
           </div>
         )}
 
@@ -121,7 +190,7 @@ export const DatasetSection: React.FC = () => {
             <div className="flex items-center space-x-2 text-xs font-semibold text-slate-700">
               <FileSpreadsheet className="w-4 h-4 text-blue-700" />
               <span>Active Table: <span className="uppercase text-blue-900 font-bold">{activeTab}</span></span>
-              <span className="text-slate-400 font-normal">| Label: Verified Aerospace Telemetry</span>
+              <span className="text-slate-400 font-normal">| Tip: Click any column header to select for optimization</span>
             </div>
 
             <div className="relative w-full sm:w-64">
@@ -141,13 +210,16 @@ export const DatasetSection: React.FC = () => {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-100/80 text-slate-700 font-bold uppercase tracking-wider">
-                    <th className="p-3.5">Rocket Name</th>
-                    <th className="p-3.5">Agency</th>
-                    <th className="p-3.5">Mass (t)</th>
-                    <th className="p-3.5">Fuel Mass (t)</th>
-                    <th className="p-3.5">Payload Capacity (kg)</th>
-                    <th className="p-3.5">Thrust (kN)</th>
-                    <th className="p-3.5">Reliability</th>
+                    {['Rocket Name', 'Agency', 'Mass (t)', 'Fuel Mass (t)', 'Payload Capacity (kg)', 'Thrust (kN)', 'Reliability'].map((col) => (
+                      <th
+                        key={col}
+                        onClick={() => handleSelectColumn(col)}
+                        className={`p-3.5 cursor-pointer hover:bg-blue-100 transition-colors ${selectedColumn === col ? 'bg-blue-200 text-blue-950 font-extrabold' : ''}`}
+                        title="Click to select column for optimization"
+                      >
+                        {col} 🔍
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -172,13 +244,16 @@ export const DatasetSection: React.FC = () => {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-100/80 text-slate-700 font-bold uppercase tracking-wider">
-                    <th className="p-3.5">Satellite / Payload Name</th>
-                    <th className="p-3.5">Mass (kg)</th>
-                    <th className="p-3.5">Volume (m³)</th>
-                    <th className="p-3.5">Target Orbit</th>
-                    <th className="p-3.5">Priority</th>
-                    <th className="p-3.5">Readiness</th>
-                    <th className="p-3.5">Value ($M)</th>
+                    {['Satellite / Payload Name', 'Mass (kg)', 'Volume (m³)', 'Target Orbit', 'Priority', 'Readiness', 'Value ($M)'].map((col) => (
+                      <th
+                        key={col}
+                        onClick={() => handleSelectColumn(col)}
+                        className={`p-3.5 cursor-pointer hover:bg-blue-100 transition-colors ${selectedColumn === col ? 'bg-blue-200 text-blue-950 font-extrabold' : ''}`}
+                        title="Click to select column for optimization"
+                      >
+                        {col} 🔍
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -205,13 +280,16 @@ export const DatasetSection: React.FC = () => {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-100/80 text-slate-700 font-bold uppercase tracking-wider">
-                    <th className="p-3.5">Launch Date</th>
-                    <th className="p-3.5">Time (IST/UTC)</th>
-                    <th className="p-3.5">Launch Site</th>
-                    <th className="p-3.5">Target Orbit</th>
-                    <th className="p-3.5">Inclination</th>
-                    <th className="p-3.5">Weather</th>
-                    <th className="p-3.5">Wind Speed</th>
+                    {['Launch Date', 'Time (IST/UTC)', 'Launch Site', 'Target Orbit', 'Inclination', 'Weather', 'Wind Speed'].map((col) => (
+                      <th
+                        key={col}
+                        onClick={() => handleSelectColumn(col)}
+                        className={`p-3.5 cursor-pointer hover:bg-blue-100 transition-colors ${selectedColumn === col ? 'bg-blue-200 text-blue-950 font-extrabold' : ''}`}
+                        title="Click to select column for optimization"
+                      >
+                        {col} 🔍
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -238,14 +316,16 @@ export const DatasetSection: React.FC = () => {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-100/80 text-slate-700 font-bold uppercase tracking-wider">
-                    <th className="p-3.5">Mission Name</th>
-                    <th className="p-3.5">Vehicle</th>
-                    <th className="p-3.5">Launch Date</th>
-                    <th className="p-3.5">Launch Pad (SDSC SHAR)</th>
-                    <th className="p-3.5">Payload Name</th>
-                    <th className="p-3.5">Mass (kg)</th>
-                    <th className="p-3.5">Target Orbit</th>
-                    <th className="p-3.5">Status</th>
+                    {['Mission Name', 'Vehicle', 'Launch Date', 'Launch Pad (SDSC SHAR)', 'Payload Name', 'Mass (kg)', 'Target Orbit', 'Status'].map((col) => (
+                      <th
+                        key={col}
+                        onClick={() => handleSelectColumn(col)}
+                        className={`p-3.5 cursor-pointer hover:bg-blue-100 transition-colors ${selectedColumn === col ? 'bg-blue-200 text-blue-950 font-extrabold' : ''}`}
+                        title="Click to select column for optimization"
+                      >
+                        {col} 🔍
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -273,14 +353,16 @@ export const DatasetSection: React.FC = () => {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-100/80 text-slate-700 font-bold uppercase tracking-wider">
-                    <th className="p-3.5">Initial Alt</th>
-                    <th className="p-3.5">Target Alt</th>
-                    <th className="p-3.5">Velocity</th>
-                    <th className="p-3.5">Acceleration</th>
-                    <th className="p-3.5">Delta-V</th>
-                    <th className="p-3.5">Fuel Burn</th>
-                    <th className="p-3.5">Duration</th>
-                    <th className="p-3.5">Risk Factor</th>
+                    {['Initial Alt', 'Target Alt', 'Velocity', 'Acceleration', 'Delta-V', 'Fuel Burn', 'Duration', 'Risk Factor'].map((col) => (
+                      <th
+                        key={col}
+                        onClick={() => handleSelectColumn(col)}
+                        className={`p-3.5 cursor-pointer hover:bg-blue-100 transition-colors ${selectedColumn === col ? 'bg-blue-200 text-blue-950 font-extrabold' : ''}`}
+                        title="Click to select column for optimization"
+                      >
+                        {col} 🔍
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -304,12 +386,16 @@ export const DatasetSection: React.FC = () => {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-100/80 text-slate-700 font-bold uppercase tracking-wider">
-                    <th className="p-3.5">Max Payload Limit</th>
-                    <th className="p-3.5">Fuel Limit</th>
-                    <th className="p-3.5">Site Restrictions</th>
-                    <th className="p-3.5">Weather Constraints</th>
-                    <th className="p-3.5">Safety Margin</th>
-                    <th className="p-3.5">Budget Limit</th>
+                    {['Max Payload Limit', 'Fuel Limit', 'Site Restrictions', 'Weather Constraints', 'Safety Margin', 'Budget Limit'].map((col) => (
+                      <th
+                        key={col}
+                        onClick={() => handleSelectColumn(col)}
+                        className={`p-3.5 cursor-pointer hover:bg-blue-100 transition-colors ${selectedColumn === col ? 'bg-blue-200 text-blue-950 font-extrabold' : ''}`}
+                        title="Click to select column for optimization"
+                      >
+                        {col} 🔍
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
