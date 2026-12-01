@@ -38,7 +38,7 @@ export const Navbar: React.FC = () => {
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-900 via-indigo-800 to-cyan-600 flex items-center justify-center text-white shadow-md">
-              <Atom className="w-6 h-6 animate-pulse" />
+              <Atom className="w-6 h-6 animate-[spin_12s_linear_infinite]" />
             </div>
             <div>
               <span className="font-bold text-slate-900 text-sm sm:text-base tracking-tight">Launch Trajectory & Mission Optimisation</span>
