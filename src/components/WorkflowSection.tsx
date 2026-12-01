@@ -181,24 +181,7 @@ export const WorkflowSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="mt-4 md:mt-0 flex justify-center">
-            <button
-              onClick={handleToggleShortenAll}
-              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center space-x-2 transition-all shadow-xs"
-            >
-              {allCollapsed ? (
-                <>
-                  <Maximize2 className="w-4 h-4 text-blue-900" />
-                  <span>Expand All Workflow Steps</span>
-                </>
-              ) : (
-                <>
-                  <Minimize2 className="w-4 h-4 text-blue-900" />
-                  <span>Collapse All Workflow Steps</span>
-                </>
-              )}
-            </button>
-          </div>
+          {/* Collapse/Expand button removed per user request */}
         </div>
 
         <div className="space-y-4 max-w-4xl mx-auto">
