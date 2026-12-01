@@ -132,6 +132,7 @@ export const LiveRocketSimulation: React.FC = () => {
           const rocketX = canvas.width / 2;
           const rocketY = Math.max(80, canvas.height - 70 - (timeElapsed / 120) * (canvas.height - 150));
 
+          // Draw Rocket
           ctx.fillStyle = '#f8fafc';
           ctx.fillRect(rocketX - 12, rocketY - 50, 24, 90);
 
@@ -176,7 +177,7 @@ export const LiveRocketSimulation: React.FC = () => {
     return () => cancelAnimationFrame(animationFrameId);
   }, [viewMode, isRunning, timeElapsed, stage, speedMultiplier]);
 
-  // 3D Earth Orbit Three.js Initialization & Loop (with Milky Way Galaxy Background)
+  // 3D Earth Orbit Three.js Initialization & Loop (without deployed satellite)
   useEffect(() => {
     if (viewMode !== '3d' || !container3DRef.current) return;
 
@@ -485,14 +486,14 @@ export const LiveRocketSimulation: React.FC = () => {
         sat.group.rotation.y = -angle;
       });
 
-      if (rocketGroupRef.current) {
-        const progressFraction = timeElapsed / 120;
-        const angle = progressFraction * Math.PI * 2;
-        const currentRadius = 6.5 + (orbitRadius - 6.5) * Math.min(progressFraction * 2, 1);
-        const rx = Math.cos(angle) * currentRadius;
-        const rz = Math.sin(angle) * currentRadius;
-        const ry = Math.sin(progressFraction * Math.PI) * 4;
+      const progressFraction = timeElapsed / 120;
+      const angle = progressFraction * Math.PI * 2;
+      const currentRadius = 6.5 + (orbitRadius - 6.5) * Math.min(progressFraction * 2, 1);
+      const rx = Math.cos(angle) * currentRadius;
+      const rz = Math.sin(angle) * currentRadius;
+      const ry = Math.sin(progressFraction * Math.PI) * 4;
 
+      if (rocketGroupRef.current) {
         rocketGroupRef.current.position.set(rx, ry, rz);
         rocketGroupRef.current.rotation.y = -angle;
         rocketGroupRef.current.rotation.z = Math.cos(angle) * 0.5;
@@ -565,11 +566,11 @@ export const LiveRocketSimulation: React.FC = () => {
           <div>
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-3">
               <Rocket className="w-3.5 h-3.5 text-blue-700" />
-              <span>Step 6 & 18: Advanced Simulation Control Toolbar</span>
+              <span>Step 6 & 18: Live Rocket Launch Simulation</span>
             </div>
-            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">SDSC SHAR ISRO Advanced Simulation & Control Toolbar</h2>
+            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">SDSC SHAR ISRO Live Launch & Trajectory Simulation</h2>
             <p className="text-slate-600 mt-2 text-sm max-w-2xl">
-              Control playback with variable speed multipliers (0.5x, 1x, 2x), frame-by-frame scrubbing (-1s / +1s), and interactive timeline navigation.
+              Experience the live rocket flight simulation with atmospheric ascent, staging, and trajectory profiling.
             </p>
           </div>
 
@@ -602,7 +603,7 @@ export const LiveRocketSimulation: React.FC = () => {
           <div className="flex items-center space-x-2">
             <button
               onClick={handleStart}
-              className="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all shadow-sm"
+              className="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all shadow-sm cursor-pointer"
             >
               <Play className="w-4 h-4 fill-white" />
               <span>Play</span>
@@ -610,7 +611,7 @@ export const LiveRocketSimulation: React.FC = () => {
 
             <button
               onClick={handlePause}
-              className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all shadow-sm"
+              className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all shadow-sm cursor-pointer"
             >
               <Pause className="w-4 h-4 fill-white" />
               <span>Pause</span>
@@ -618,7 +619,7 @@ export const LiveRocketSimulation: React.FC = () => {
 
             <button
               onClick={handleReset}
-              className="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all"
+              className="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset</span>
@@ -630,7 +631,7 @@ export const LiveRocketSimulation: React.FC = () => {
             <span className="text-xs text-slate-400 font-mono">Step:</span>
             <button
               onClick={handleStepBackward}
-              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 font-bold text-xs flex items-center space-x-1 transition-all"
+              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 font-bold text-xs flex items-center space-x-1 transition-all cursor-pointer"
               title="Step -1s"
             >
               <SkipBack className="w-4 h-4" />
@@ -638,7 +639,7 @@ export const LiveRocketSimulation: React.FC = () => {
             </button>
             <button
               onClick={handleStepForward}
-              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 font-bold text-xs flex items-center space-x-1 transition-all"
+              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 font-bold text-xs flex items-center space-x-1 transition-all cursor-pointer"
               title="Step +1s"
             >
               <span className="font-mono">+1s</span>
@@ -655,7 +656,7 @@ export const LiveRocketSimulation: React.FC = () => {
                 <button
                   key={spd}
                   onClick={() => setSpeedMultiplier(spd)}
-                  className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
                     speedMultiplier === spd ? 'bg-cyan-500 text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -677,7 +678,7 @@ export const LiveRocketSimulation: React.FC = () => {
                 <div className="bg-slate-900/80 backdrop-blur-md px-4 py-2 rounded-xl border border-cyan-500/30 text-cyan-400 font-mono text-xs space-y-1 shadow-lg">
                   <div className="flex items-center space-x-2">
                     <div className={`w-2.5 h-2.5 rounded-full ${isRunning ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></div>
-                    <span className="font-bold tracking-wider">TELEMETRY LOCK: ACTIVE ({speedMultiplier}x)</span>
+                    <span className="font-bold tracking-wider">TELEM: ACTIVE FLIGHT</span>
                   </div>
                   <div>ALT: <span className="text-white font-bold">{altitude.toFixed(1)} km</span></div>
                   <div>VEL: <span className="text-white font-bold">{velocity.toFixed(2)} km/s</span></div>
@@ -736,7 +737,7 @@ export const LiveRocketSimulation: React.FC = () => {
                   <span>Real-Time Telemetry</span>
                 </h3>
                 <span className="text-xs font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">
-                  {viewMode === '3d' ? '3D MILKY WAY' : '2D FLIGHT MODE'}
+                  ACTIVE FLIGHT
                 </span>
               </div>
 
@@ -789,7 +790,7 @@ export const LiveRocketSimulation: React.FC = () => {
             <span>T+ 0s (Pad)</span>
             <span>T+ 40s (Booster Sep)</span>
             <span>T+ 80s (Stage 2)</span>
-            <span>T+ 120s (Insertion)</span>
+            <span>T+ 120s (Orbit Insertion)</span>
           </div>
         </div>
 
