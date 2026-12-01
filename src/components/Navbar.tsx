@@ -32,6 +32,15 @@ export const Navbar: React.FC = () => {
     { label: 'Mission Plan', href: '#mission-plan', icon: FileText }
   ];
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,7 +62,8 @@ export const Navbar: React.FC = () => {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-blue-900 hover:bg-slate-50 transition-colors"
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className="flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-blue-900 hover:bg-slate-50 transition-colors cursor-pointer"
                 >
                   <Icon className="w-3.5 h-3.5 text-slate-500" />
                   <span>{item.label}</span>
@@ -66,7 +76,7 @@ export const Navbar: React.FC = () => {
           <div className="lg:hidden flex items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none"
+              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -83,8 +93,8 @@ export const Navbar: React.FC = () => {
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center space-x-2 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-900 hover:bg-slate-50"
+                onClick={(e) => handleNavClick(e, item.href)}
+                className="flex items-center space-x-2 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-900 hover:bg-slate-50 cursor-pointer"
               >
                 <Icon className="w-4 h-4 text-blue-800" />
                 <span>{item.label}</span>
