@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Rocket, Atom, Database, Cpu, BarChart3, Sliders, PlayCircle, ShieldCheck, FileText, Menu, X, Orbit } from 'lucide-react';
+import { Rocket, Atom, Database, Cpu, BarChart3, Sliders, PlayCircle, ShieldCheck, FileText, Menu, X, Orbit, Globe } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -53,7 +53,10 @@ export const Navbar: React.FC = () => {
               <Atom className="w-6 h-6" />
             </div>
             <div>
-              <span className="font-bold text-slate-900 text-sm sm:text-base tracking-tight">Launch Trajectory & Mission Optimisation</span>
+              <div className="flex items-center space-x-1.5">
+                <Globe className="w-4 h-4 text-cyan-600 shrink-0" />
+                <span className="font-bold text-slate-900 text-sm sm:text-base tracking-tight">Launch Trajectory & Mission Optimisation</span>
+              </div>
             </div>
           </div>
 
