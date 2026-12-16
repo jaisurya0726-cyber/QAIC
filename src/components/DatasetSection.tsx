@@ -14,7 +14,7 @@ export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizatio
   const [uploadSuccess, setUploadSuccess] = useState(false);
   const [selectedColumn, setSelectedColumn] = useState<string | null>(null);
   const [optimizationStatus, setOptimizationStatus] = useState<string | null>(null);
-  const [showVisualizations, setShowVisualizations] = useState(true);
+  const [showVisualizations, setShowVisualizations] = useState(false);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {

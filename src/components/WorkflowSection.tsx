@@ -3,8 +3,8 @@ import { Database, BarChart3, Sliders, Cpu, Rocket, Atom, ShieldCheck, FileText,
 
 
 export const WorkflowSection: React.FC = () => {
-  const [expandedStep, setExpandedStep] = useState<number | null>(1);
-  const [allCollapsed, setAllCollapsed] = useState<boolean>(false);
+  const [expandedStep, setExpandedStep] = useState<number | null>(null);
+  const [allCollapsed, setAllCollapsed] = useState<boolean>(true);
 
   const steps = [
     {
