@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Database, Upload, FileSpreadsheet, Search, BarChart2, CheckCircle, RefreshCw, Play, Sliders } from 'lucide-react';
+import { Database, Upload, FileSpreadsheet, Search, BarChart2, CheckCircle, RefreshCw, Play, Sliders, Minimize2, Maximize2 } from 'lucide-react';
 import { mockRockets, mockPayloads, mockLaunchWindows, mockTrajectories, mockConstraints } from '../data/mockData';
 import { isroHistoricalMissions } from '../data/isro_missions';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
@@ -14,6 +14,7 @@ export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizatio
   const [uploadSuccess, setUploadSuccess] = useState(false);
   const [selectedColumn, setSelectedColumn] = useState<string | null>(null);
   const [optimizationStatus, setOptimizationStatus] = useState<string | null>(null);
+  const [showVisualizations, setShowVisualizations] = useState(true);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -79,6 +80,23 @@ export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizatio
           </div>
 
           <div className="mt-4 md:mt-0 flex items-center space-x-3">
+            <button
+              onClick={() => setShowVisualizations(!showVisualizations)}
+              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer"
+            >
+              {showVisualizations ? (
+                <>
+                  <Minimize2 className="w-4 h-4" />
+                  <span>Hide Visualisation</span>
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="w-4 h-4" />
+                  <span>Show Visualisation</span>
+                </>
+              )}
+            </button>
+
             <label className="flex items-center space-x-2 px-4 py-2.5 bg-blue-900 text-white rounded-xl text-xs font-semibold hover:bg-blue-800 cursor-pointer shadow-sm transition-all">
               <Upload className="w-4 h-4" />
               <span>Upload CSV / Excel</span>
@@ -416,7 +434,8 @@ export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizatio
         </div>
 
         {/* Data Visualisation Sub-section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {showVisualizations && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-fade-in">
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div>
@@ -472,7 +491,8 @@ export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizatio
               </ResponsiveContainer>
             </div>
           </div>
-        </div>
+          </div>
+        )}
 
       </div>
     </section>

@@ -181,91 +181,110 @@ export const WorkflowSection: React.FC = () => {
             </p>
           </div>
 
-          {/* Collapse/Expand button removed per user request */}
+          <div className="mt-4 md:mt-0">
+            <button
+              onClick={handleToggleShortenAll}
+              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer"
+            >
+              {allCollapsed ? (
+                <>
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Show Architecture</span>
+                </>
+              ) : (
+                <>
+                  <Minimize2 className="w-3.5 h-3.5" />
+                  <span>Hide Architecture</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
-        <div className="space-y-4 max-w-4xl mx-auto">
-          {steps.map((step) => {
-            const Icon = step.icon;
-            const isExpanded = !allCollapsed && expandedStep === step.num;
-            return (
-              <div
-                key={step.num}
-                className={`group relative rounded-2xl border transition-all ${
-                  isExpanded ? 'border-blue-900 shadow-md bg-white' : 'border-slate-200 bg-slate-50/50 hover:bg-white'
-                }`}
-              >
-                {/* Hover Tooltip */}
-                <div className="absolute -top-11 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 bg-slate-900 text-white text-[11px] font-medium rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:block max-w-md text-center truncate">
-                  <span className="text-cyan-400 font-bold mr-1">Module Function:</span> {step.explanation}
-                </div>
+        {!allCollapsed && (
+          <div className="space-y-4 max-w-4xl mx-auto animate-fade-in">
+            {steps.map((step) => {
+              const Icon = step.icon;
+              const isExpanded = expandedStep === step.num;
+              return (
                 <div
-                  onClick={() => toggleStep(step.num)}
-                  className="flex items-center justify-between p-5 cursor-pointer select-none"
+                  key={step.num}
+                  className={`group relative rounded-2xl border transition-all ${
+                    isExpanded ? 'border-blue-900 shadow-md bg-white' : 'border-slate-200 bg-slate-50/50 hover:bg-white'
+                  }`}
                 >
-                  <div className="flex items-center space-x-4">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm ${
-                      isExpanded ? 'bg-blue-900 text-white shadow-sm' : 'bg-slate-200 text-slate-700'
-                    }`}>
-                      {step.num}
-                    </div>
-                    <div>
-                      <div className="flex items-center space-x-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">Step {step.num}</span>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-100 text-emerald-800">
-                          <CheckCircle2 className="w-3 h-3 mr-1" /> Ready
-                        </span>
+                  {/* Hover Tooltip */}
+                  <div className="absolute -top-11 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 bg-slate-900 text-white text-[11px] font-medium rounded-xl shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:block max-w-md text-center truncate">
+                    <span className="text-cyan-400 font-bold mr-1">Module Function:</span> {step.explanation}
+                  </div>
+                  <div
+                    onClick={() => toggleStep(step.num)}
+                    className="flex items-center justify-between p-5 cursor-pointer select-none"
+                  >
+                    <div className="flex items-center space-x-4">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm ${
+                        isExpanded ? 'bg-blue-900 text-white shadow-sm' : 'bg-slate-200 text-slate-700'
+                      }`}>
+                        {step.num}
                       </div>
-                      <h3 className="text-base font-bold text-slate-900">{step.title}</h3>
+                      <div>
+                        <div className="flex items-center space-x-2">
+                          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">Step {step.num}</span>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-100 text-emerald-800">
+                            <CheckCircle2 className="w-3 h-3 mr-1" /> Ready
+                          </span>
+                        </div>
+                        <h3 className="text-base font-bold text-slate-900">{step.title}</h3>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center space-x-3">
+                      <Icon className="w-5 h-5 text-slate-400 hidden sm:block" />
+                      <button className="p-1 rounded-full text-slate-500 hover:bg-slate-100">
+                        {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+                      </button>
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-3">
-                    <Icon className="w-5 h-5 text-slate-400 hidden sm:block" />
-                    <button className="p-1 rounded-full text-slate-500 hover:bg-slate-100">
-                      {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
-                    </button>
-                  </div>
+                  {isExpanded && (
+                    <div className="px-6 pb-6 pt-2 border-t border-slate-100 space-y-4 text-xs sm:text-sm">
+                      <p className="text-slate-700 leading-relaxed font-medium">
+                        {step.explanation}
+                      </p>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                          <div className="font-semibold text-slate-900 text-xs mb-1">Input Information</div>
+                          <div className="text-slate-600 text-xs">{step.input}</div>
+                        </div>
+
+                        <div className="bg-blue-50/50 p-3 rounded-xl border border-blue-100">
+                          <div className="font-semibold text-blue-900 text-xs mb-1">Process Performed</div>
+                          <div className="text-blue-950 text-xs">{step.process}</div>
+                        </div>
+
+                        <div className="bg-emerald-50/50 p-3 rounded-xl border border-emerald-100">
+                          <div className="font-semibold text-emerald-900 text-xs mb-1">Expected Output</div>
+                          <div className="text-emerald-950 text-xs">{step.output}</div>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-end pt-2">
+                        <a
+                          href={`#${step.targetId}`}
+                          className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-blue-900 text-white text-xs font-semibold hover:bg-blue-800 shadow-xs transition-colors"
+                        >
+                          <span>Go to Section</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
-
-                {isExpanded && (
-                  <div className="px-6 pb-6 pt-2 border-t border-slate-100 space-y-4 text-xs sm:text-sm">
-                    <p className="text-slate-700 leading-relaxed font-medium">
-                      {step.explanation}
-                    </p>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                      <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                        <div className="font-semibold text-slate-900 text-xs mb-1">Input Information</div>
-                        <div className="text-slate-600 text-xs">{step.input}</div>
-                      </div>
-
-                      <div className="bg-blue-50/50 p-3 rounded-xl border border-blue-100">
-                        <div className="font-semibold text-blue-900 text-xs mb-1">Process Performed</div>
-                        <div className="text-blue-950 text-xs">{step.process}</div>
-                      </div>
-
-                      <div className="bg-emerald-50/50 p-3 rounded-xl border border-emerald-100">
-                        <div className="font-semibold text-emerald-900 text-xs mb-1">Expected Output</div>
-                        <div className="text-emerald-950 text-xs">{step.output}</div>
-                      </div>
-                    </div>
-
-                    <div className="flex justify-end pt-2">
-                      <a
-                        href={`#${step.targetId}`}
-                        className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-blue-900 text-white text-xs font-semibold hover:bg-blue-800 shadow-xs transition-colors"
-                      >
-                        <span>Go to Section</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
