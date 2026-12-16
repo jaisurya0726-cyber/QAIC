@@ -31,16 +31,16 @@ export const ValidationSection: React.FC<ValidationSectionProps> = ({ result }) 
   ];
 
   return (
-    <section id="validation" className="py-20 bg-slate-50 border-b border-slate-200">
+    <section id="validation" className="py-10 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-6">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold mb-2">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
             <span>Step 12: Trajectory Validation</span>
           </div>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Physical & Safety Constraint Validation</h2>
-          <p className="text-slate-600 mt-2 text-sm">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Physical & Safety Constraint Validation</h2>
+          <p className="text-slate-600 mt-1 text-xs sm:text-sm">
             Rigorous validation of the quantum-optimized solution against physical aerospace constraints, propellant limits, and range safety regulations.
           </p>
         </div>

@@ -26,16 +26,16 @@ export const QuboSection: React.FC<QuboSectionProps> = ({ result }) => {
   };
 
   return (
-    <section id="qubo" className="py-20 bg-white border-b border-slate-200">
+    <section id="qubo" className="py-10 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-semibold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-6">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-semibold mb-2">
             <Atom className="w-3.5 h-3.5 text-indigo-700" />
             <span>Steps 8 & 9: QUBO Formulation & Ising Hamiltonian</span>
           </div>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Quadratic Unconstrained Binary Optimisation (QUBO)</h2>
-          <p className="text-slate-600 mt-2 text-sm">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Quadratic Unconstrained Binary Optimisation (QUBO)</h2>
+          <p className="text-slate-600 mt-1 text-xs sm:text-sm">
             Converts launch window scheduling and rocket-payload pairing into binary decision variables and translates QUBO into an Ising Hamiltonian for quantum execution.
           </p>
         </div>

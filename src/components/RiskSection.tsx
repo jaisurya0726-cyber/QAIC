@@ -34,16 +34,16 @@ export const RiskSection: React.FC = () => {
   };
 
   return (
-    <section id="step-16-risk" className="py-20 bg-slate-50 border-b border-slate-200">
+    <section id="step-16-risk" className="py-10 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-6">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold mb-2">
             <ShieldAlert className="w-3.5 h-3.5 text-amber-700" />
             <span>Step 16: Intelligent Mission Risk Assessment & Trend Analysis</span>
           </div>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Comprehensive Risk Scoring, AI Advisor & Longitudinal Trends</h2>
-          <p className="text-slate-600 mt-2 text-sm">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Comprehensive Risk Scoring, AI Advisor & Longitudinal Trends</h2>
+          <p className="text-slate-600 mt-1 text-xs sm:text-sm">
             Evaluates critical risk vectors, provides step-by-step AI mitigation advice, and visualizes longitudinal risk trends over sequential parameter tuning runs.
           </p>
         </div>

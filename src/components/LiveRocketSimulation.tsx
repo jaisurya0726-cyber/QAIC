@@ -559,17 +559,17 @@ export const LiveRocketSimulation: React.FC = () => {
   };
 
   return (
-    <section id="trajectory" className="py-20 bg-white border-b border-slate-200">
+    <section id="trajectory" className="py-10 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6">
           <div>
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-3">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-2">
               <Rocket className="w-3.5 h-3.5 text-blue-700" />
               <span>Step 6 & 18: Live Rocket Launch Simulation</span>
             </div>
-            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">SDSC SHAR ISRO Live Launch & Trajectory Simulation</h2>
-            <p className="text-slate-600 mt-2 text-sm max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">SDSC SHAR ISRO Live Launch & Trajectory Simulation</h2>
+            <p className="text-slate-600 mt-1 text-xs sm:text-sm max-w-2xl">
               Experience the live rocket flight simulation with atmospheric ascent, staging, and trajectory profiling.
             </p>
           </div>

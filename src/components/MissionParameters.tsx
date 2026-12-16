@@ -234,16 +234,16 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
   const selectedPayload = mockPayloads.find(p => p.id === params.payloadId) || mockPayloads[0];
 
   return (
-    <section id="parameters" className="py-20 bg-slate-50 border-b border-slate-200">
+    <section id="parameters" className="py-10 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-6">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-2">
             <Sliders className="w-3.5 h-3.5 text-blue-700" />
             <span>Step 5: Mission Parameter Configuration</span>
           </div>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Configure Mission Parameters</h2>
-          <p className="text-slate-600 mt-2 text-sm">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Configure Mission Parameters</h2>
+          <p className="text-slate-600 mt-1 text-xs sm:text-sm">
             Select your aerospace vehicle, satellite payload, launch window, trajectory physics, and quantum optimization weights.
           </p>
         </div>

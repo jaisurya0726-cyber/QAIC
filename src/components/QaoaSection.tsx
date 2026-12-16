@@ -31,16 +31,16 @@ export const QaoaSection: React.FC<QaoaSectionProps> = ({ result }) => {
   };
 
   return (
-    <section id="qaoa" className="py-20 bg-slate-900 text-white border-b border-slate-800">
+    <section id="qaoa" className="py-10 bg-slate-900 text-white border-b border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400 text-xs font-semibold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-6">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400 text-xs font-semibold mb-2">
             <Atom className="w-3.5 h-3.5 text-cyan-400 animate-spin" style={{ animationDuration: '6s' }} />
             <span>Step 10: QAOA Quantum Optimisation (Qiskit Aer)</span>
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-white">Quantum Approximate Optimisation Algorithm</h2>
-          <p className="text-slate-400 mt-2 text-sm">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Quantum Approximate Optimisation Algorithm</h2>
+          <p className="text-slate-400 mt-1 text-xs sm:text-sm">
             Executes parameterized quantum circuits on Qiskit Aer simulator with depth p, alternating cost and mixer unitaries to find the optimal mission plan.
           </p>
         </div>

@@ -165,18 +165,18 @@ export const WorkflowSection: React.FC = () => {
   };
 
   return (
-    <section id="workflow" className="py-20 bg-white border-b border-slate-200">
+    <section id="workflow" className="py-10 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6">
           <div className="text-center md:text-left">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-semibold mb-4">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-semibold mb-2">
               <Orbit className="w-3.5 h-3.5 text-indigo-600" />
               <span>Complete Architecture</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Complete Workflow – 14 Step Pipeline
             </h2>
-            <p className="text-slate-600 mt-3 text-sm sm:text-base">
+            <p className="text-slate-600 mt-2 text-xs sm:text-sm">
               Follow the sequential pipeline from raw dataset ingestion through quantum QUBO/QAOA optimization to validated flight plans.
             </p>
           </div>

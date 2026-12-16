@@ -28,16 +28,16 @@ export const WeatherSection: React.FC = () => {
   ];
 
   return (
-    <section id="step-15-weather" className="py-20 bg-white border-b border-slate-200">
+    <section id="step-15-weather" className="py-10 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-6">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-2">
             <CloudSun className="w-3.5 h-3.5 text-blue-700" />
             <span>Step 15: Weather and Launch Feasibility Analysis</span>
           </div>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Atmospheric Conditions & Range Feasibility</h2>
-          <p className="text-slate-600 mt-2 text-sm">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Atmospheric Conditions & Range Feasibility</h2>
+          <p className="text-slate-600 mt-1 text-xs sm:text-sm">
             Evaluate meteorological parameters (wind shear, temperature, precipitation, barometric pressure) against SDSC SHAR launch constraints.
           </p>
         </div>

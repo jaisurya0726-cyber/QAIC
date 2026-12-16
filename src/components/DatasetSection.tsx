@@ -63,17 +63,17 @@ export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizatio
   const COLORS = ['#1e3a8a', '#3b82f6', '#6366f1', '#06b6d4'];
 
   return (
-    <section id="datasets" className="py-20 bg-slate-50 border-b border-slate-200">
+    <section id="datasets" className="py-10 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6">
           <div>
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-3">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-2">
               <Database className="w-3.5 h-3.5 text-blue-700" />
               <span>Steps 1 & 2: Dataset Collection & Column Selection Optimization</span>
             </div>
-            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Aerospace & Indian Launch Datasets</h2>
-            <p className="text-slate-600 mt-2 text-sm max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Aerospace & Indian Launch Datasets</h2>
+            <p className="text-slate-600 mt-1 text-xs sm:text-sm max-w-2xl">
               Inspect verified launch records and historical ISRO missions. Click any column header in the tables below to select it and trigger targeted dataset optimization.
             </p>
           </div>

@@ -95,17 +95,17 @@ export const CodeWorkspace: React.FC = () => {
   };
 
   return (
-    <section id="workspace" className="py-20 bg-slate-900 text-white border-b border-slate-800">
+    <section id="workspace" className="py-10 bg-slate-900 text-white border-b border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6">
           <div>
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400 text-xs font-semibold mb-3">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-950 border border-cyan-800 text-cyan-400 text-xs font-semibold mb-2">
               <Cpu className="w-3.5 h-3.5 text-cyan-400" />
               <span>Step 4: Interactive Code Workspace</span>
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-white">Quantum & Classical Code Editor</h2>
-            <p className="text-slate-400 mt-2 text-sm max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Quantum & Classical Code Editor</h2>
+            <p className="text-slate-400 mt-1 text-xs sm:text-sm max-w-2xl">
               Inspect, modify, and execute Python code files powering the trajectory simulation, QUBO construction, and Qiskit QAOA optimization engine.
             </p>
           </div>

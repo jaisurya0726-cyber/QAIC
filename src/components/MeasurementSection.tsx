@@ -19,16 +19,16 @@ export const MeasurementSection: React.FC<MeasurementSectionProps> = ({ result }
   ];
 
   return (
-    <section id="measurement" className="py-20 bg-white border-b border-slate-200">
+    <section id="measurement" className="py-10 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-6">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold mb-2">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
             <span>Step 11: Measurement & Solution Selection</span>
           </div>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Decoded Mission Candidate Solutions</h2>
-          <p className="text-slate-600 mt-2 text-sm">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Decoded Mission Candidate Solutions</h2>
+          <p className="text-slate-600 mt-1 text-xs sm:text-sm">
             Analyzes quantum measurement outcomes, evaluates solution energies, decodes binary variables, and selects the optimal feasible mission plan.
           </p>
         </div>
