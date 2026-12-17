@@ -142,24 +142,6 @@ export const WeatherSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-900">Wind Speed Forecast (24h Window)</h3>
-                <Wind className="w-5 h-5 text-blue-900" />
-              </div>
-
-              <div className="h-60 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={windData} margin={{ top: 10, right: 10, left: -20, bottom: 10 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                    <XAxis dataKey="time" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} />
-                    <Tooltip contentStyle={{ fontSize: '12px', borderRadius: '8px' }} />
-                    <Bar dataKey="speed" name="Wind Speed (m/s)" fill="#1e3a8a" radius={[4, 4, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
           </div>
 
         </div>

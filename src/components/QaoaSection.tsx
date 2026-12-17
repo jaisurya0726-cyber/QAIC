@@ -98,55 +98,6 @@ export const QaoaSection: React.FC<QaoaSectionProps> = ({ result }) => {
           </div>
         </div>
 
-        {/* Charts Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          
-          <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-base font-bold text-white">Quantum Measurement Probability</h3>
-                <p className="text-xs text-slate-400">Top measured bitstring states from 2048 Aer simulator shots.</p>
-              </div>
-              <Activity className="w-5 h-5 text-cyan-400" />
-            </div>
-
-            <div className="h-72 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={qaoa.probabilityDistribution} margin={{ top: 10, right: 10, left: -20, bottom: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="state" stroke="#94a3b8" tick={{ fontSize: 11 }} />
-                  <YAxis stroke="#94a3b8" tick={{ fontSize: 11 }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: '12px', borderRadius: '8px', color: '#fff' }} />
-                  <Bar dataKey="probability" name="Probability" fill="#06b6d4" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-
-          <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-base font-bold text-white">QAOA Energy Convergence</h3>
-                <p className="text-xs text-slate-400">Minimization of cost Hamiltonian energy across optimization iterations.</p>
-              </div>
-              <Activity className="w-5 h-5 text-emerald-400" />
-            </div>
-
-            <div className="h-72 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={qaoa.energyConvergence} margin={{ top: 10, right: 10, left: -20, bottom: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="iteration" stroke="#94a3b8" tick={{ fontSize: 11 }} label={{ value: 'Iteration', position: 'insideBottom', offset: -5, fontSize: 11, fill: '#94a3b8' }} />
-                  <YAxis stroke="#94a3b8" tick={{ fontSize: 11 }} label={{ value: 'Energy (E)', angle: -90, position: 'insideLeft', fontSize: 11, fill: '#94a3b8' }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: '12px', borderRadius: '8px', color: '#fff' }} />
-                  <Line type="monotone" dataKey="energy" name="Cost Energy" stroke="#10b981" strokeWidth={2.5} dot={true} />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-
-        </div>
-
       </div>
     </section>
   );
