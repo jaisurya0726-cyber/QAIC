@@ -113,7 +113,7 @@ export const Navbar: React.FC = () => {
       {/* Scroll Progress Bar */}
       <div className="absolute bottom-0 left-0 w-full h-1 bg-slate-100">
         <div
-          className="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 transition-all duration-150"
+          className="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 transition-all duration-150 shadow-[0_0_10px_rgba(6,182,212,0.8)]"
           style={{ width: `${scrollProgress}%` }}
         ></div>
       </div>
