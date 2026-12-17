@@ -99,74 +99,151 @@ export const LiveRocketSimulation: React.FC = () => {
         if (ctx) {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+          // Space/Sky Background gradient
           const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-          const progress = Math.min(timeElapsed / 100, 1);
-          skyGrad.addColorStop(0, `rgb(${Math.floor(10 + progress * 5)}, ${Math.floor(20 + progress * 20)}, ${Math.floor(50 + progress * 80)})`);
-          skyGrad.addColorStop(1, `rgb(${Math.floor(135 - progress * 100)}, ${Math.floor(206 - progress * 150)}, ${Math.floor(235 - progress * 200)})`);
+          skyGrad.addColorStop(0, '#020617');
+          skyGrad.addColorStop(0.5, '#0f172a');
+          skyGrad.addColorStop(1, '#1e3a8a');
           ctx.fillStyle = skyGrad;
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-          if (progress > 0.4) {
-            ctx.fillStyle = '#ffffff';
-            for (let i = 0; i < 40; i++) {
-              const sx = (i * 37) % canvas.width;
-              const sy = (i * 23) % (canvas.height * 0.6);
-              ctx.fillRect(sx, sy, 1.5, 1.5);
-            }
+          // Stars
+          ctx.fillStyle = '#ffffff';
+          for (let i = 0; i < 50; i++) {
+            const sx = (i * 43) % canvas.width;
+            const sy = (i * 29) % (canvas.height * 0.7);
+            ctx.fillRect(sx, sy, 1.2, 1.2);
           }
 
-          if (progress > 0.3) {
-            ctx.fillStyle = '#1e3a8a';
+          // Coordinate grid & axes
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.08);';
+          ctx.lineWidth = 1;
+          for (let x = 60; x < canvas.width - 20; x += 80) {
             ctx.beginPath();
-            ctx.arc(canvas.width / 2, canvas.height + 1800, 1900, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillStyle = '#15803d';
-            ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
-            ctx.fillStyle = '#475569';
-            ctx.fillRect(canvas.width / 2 - 50, canvas.height - 180, 16, 140);
-            ctx.fillRect(canvas.width / 2 + 34, canvas.height - 180, 16, 140);
-            ctx.fillRect(canvas.width / 2 - 60, canvas.height - 120, 120, 12);
+            ctx.moveTo(x, 40);
+            ctx.lineTo(x, canvas.height - 40);
+            ctx.stroke();
+          }
+          for (let y = 40; y < canvas.height - 40; y += 60) {
+            ctx.beginPath();
+            ctx.moveTo(60, y);
+            ctx.lineTo(canvas.width - 40, y);
+            ctx.stroke();
           }
 
-          const rocketX = canvas.width / 2;
-          const rocketY = Math.max(80, canvas.height - 70 - (timeElapsed / 120) * (canvas.height - 150));
+          // Earth Surface Ground / Launch Pad at bottom-left
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
+          ctx.fillStyle = '#10b981';
+          ctx.fillRect(50, canvas.height - 45, 60, 5);
 
-          // Draw Rocket
-          ctx.fillStyle = '#f8fafc';
-          ctx.fillRect(rocketX - 12, rocketY - 50, 24, 90);
+          // Trajectory Graph coordinates setup
+          const startX = 80;
+          const startY = canvas.height - 50;
+          const endX = canvas.width - 80;
+          const endY = 80;
 
-          ctx.fillStyle = '#3b82f6';
+          // Target Orbit Line (550 km)
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([6, 4]);
           ctx.beginPath();
-          ctx.moveTo(rocketX - 12, rocketY - 50);
-          ctx.lineTo(rocketX, rocketY - 75);
-          ctx.lineTo(rocketX + 12, rocketY - 50);
-          ctx.closePath();
-          ctx.fill();
+          ctx.moveTo(60, endY);
+          ctx.lineTo(canvas.width - 60, endY);
+          ctx.stroke();
+          ctx.setLineDash([]);
 
-          if (timeElapsed < 45) {
-            ctx.fillStyle = '#cbd5e1';
-            ctx.fillRect(rocketX - 26, rocketY - 30, 10, 70);
-            ctx.fillRect(rocketX + 16, rocketY - 30, 10, 70);
-          }
+          ctx.fillStyle = '#10b981';
+          ctx.font = '10px monospace';
+          ctx.fillText('Target Orbit / Altitude (550 km LEO)', canvas.width - 240, endY - 8);
 
-          if ((isRunning || timeElapsed > 0) && timeElapsed < 115 && stage !== 'Orbit Insertion') {
-            ctx.fillStyle = '#f97316';
+          // Full Dashed Trajectory Curve (Gravity Turn Arc)
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.quadraticCurveTo(startX + (endX - startX) * 0.4, startY - (startY - endY) * 0.9, endX, endY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Flown Trajectory Curve up to current progress
+          const currentProgress = Math.min(timeElapsed / 120, 1);
+          const curX = startX + (endX - startX) * currentProgress;
+          const curY = startY - (startY - endY) * Math.sin(currentProgress * Math.PI * 0.5);
+
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.quadraticCurveTo(
+            startX + (endX - startX) * 0.4 * currentProgress,
+            startY - (startY - endY) * 0.9 * currentProgress,
+            curX,
+            curY
+          );
+          ctx.stroke();
+
+          // Important Flight Stages Markers
+          const stages = [
+            { name: 'Launch Pad (T+0s)', t: 0, x: startX, y: startY },
+            { name: 'Max-Q (T+30s)', t: 30, x: startX + (endX - startX) * 0.25, y: startY - (startY - endY) * 0.38 },
+            { name: 'Booster Sep (T+45s)', t: 45, x: startX + (endX - startX) * 0.42, y: startY - (startY - endY) * 0.62 },
+            { name: 'Fairing Jettison (T+60s)', t: 60, x: startX + (endX - startX) * 0.58, y: startY - (startY - endY) * 0.78 },
+            { name: 'Orbit Insertion (T+120s)', t: 120, x: endX, y: endY }
+          ];
+
+          stages.forEach(st => {
+            const stProg = st.t / 120;
+            const sx = startX + (endX - startX) * stProg;
+            const sy = startY - (startY - endY) * Math.sin(stProg * Math.PI * 0.5);
+
+            ctx.fillStyle = timeElapsed >= st.t ? '#38bdf8' : '#475569';
             ctx.beginPath();
-            ctx.moveTo(rocketX - 10, rocketY + 40);
-            ctx.lineTo(rocketX, rocketY + 90 + Math.random() * 30);
-            ctx.lineTo(rocketX + 10, rocketY + 40);
-            ctx.closePath();
+            ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
             ctx.fill();
 
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '9px monospace';
+            ctx.fillText(`${st.name}`, sx - 25, sy - 12);
+          });
+
+          // Moving Rocket along path
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.arc(curX, curY, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Rocket exhaust flame during burn
+          if (isRunning && timeElapsed < 118 && stage !== 'Orbit Insertion') {
             ctx.fillStyle = '#facc15';
             ctx.beginPath();
-            ctx.moveTo(rocketX - 6, rocketY + 40);
-            ctx.lineTo(rocketX, rocketY + 65 + Math.random() * 20);
-            ctx.lineTo(rocketX + 6, rocketY + 40);
-            ctx.closePath();
+            ctx.moveTo(curX - 4, curY + 4);
+            ctx.lineTo(curX - 14 + Math.random() * 8, curY + 18);
+            ctx.lineTo(curX + 4, curY + 4);
             ctx.fill();
           }
+
+          // On-Canvas Telemetry HUD Box
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+          ctx.fillRect(20, 20, 250, 110);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+          ctx.strokeRect(20, 20, 250, 110);
+
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = 'bold 11px monospace';
+          ctx.fillText('INTERACTIVE 2D TRAJECTORY GRAPH', 32, 38);
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '10px monospace';
+          ctx.fillText(`Altitude (H): ${altitude.toFixed(1)} km`, 32, 58);
+          ctx.fillText(`Horizontal Distance (D): ${(currentProgress * 820).toFixed(1)} km`, 32, 74);
+          ctx.fillText(`Velocity (V): ${velocity.toFixed(2)} km/s`, 32, 90);
+          ctx.fillText(`Flight Time: T+ ${timeElapsed.toFixed(1)}s`, 32, 106);
+          ctx.fillText(`Coordinates (X,Y): (${curX.toFixed(0)}, ${curY.toFixed(0)})`, 32, 122);
         }
       }
 
@@ -347,6 +424,28 @@ export const LiveRocketSimulation: React.FC = () => {
     saturnGroup.position.set(-130, -50, -180);
     scene.add(saturnGroup);
 
+    // Black Hole with Accretion Disk near Galaxy
+    const blackHoleGroup = new THREE.Group();
+    const bhCoreGeo = new THREE.SphereGeometry(3.5, 32, 32);
+    const bhCoreMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+    const bhCore = new THREE.Mesh(bhCoreGeo, bhCoreMat);
+    blackHoleGroup.add(bhCore);
+
+    const diskGeo = new THREE.RingGeometry(4.2, 10.0, 64);
+    const diskMat = new THREE.MeshBasicMaterial({ color: 0xff7300, side: THREE.DoubleSide, transparent: true, opacity: 0.9 });
+    const diskMesh = new THREE.Mesh(diskGeo, diskMat);
+    diskMesh.rotation.x = Math.PI / 2.2;
+    blackHoleGroup.add(diskMesh);
+
+    const outerGlowGeo = new THREE.RingGeometry(10.0, 16.0, 64);
+    const outerGlowMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.4 });
+    const outerGlowMesh = new THREE.Mesh(outerGlowGeo, outerGlowMat);
+    outerGlowMesh.rotation.x = Math.PI / 2.2;
+    blackHoleGroup.add(outerGlowMesh);
+
+    blackHoleGroup.position.set(-160, 220, -380);
+    scene.add(blackHoleGroup);
+
     // Create Earth (Sphere)
     const earthGeometry = new THREE.SphereGeometry(6, 64, 64);
     const earthCanvas = document.createElement('canvas');
@@ -368,8 +467,9 @@ export const LiveRocketSimulation: React.FC = () => {
 
     const earthMaterial = new THREE.MeshStandardMaterial({
       map: earthTexture,
-      roughness: 0.8,
-      metalness: 0.1,
+      roughness: 0.85,
+      metalness: 0.05,
+      color: 0x777777,
     });
     const earthMesh = new THREE.Mesh(earthGeometry, earthMaterial);
     earthMesh.receiveShadow = true;
@@ -384,6 +484,31 @@ export const LiveRocketSimulation: React.FC = () => {
       side: THREE.BackSide,
     });
     scene.add(new THREE.Mesh(atmosGeo, atmosMat));
+
+    // Earth Cloud Layer
+    const cloudGeo = new THREE.SphereGeometry(6.15, 64, 64);
+    const cloudCanvas = document.createElement('canvas');
+    cloudCanvas.width = 512;
+    cloudCanvas.height = 256;
+    const cCtx = cloudCanvas.getContext('2d');
+    if (cCtx) {
+      cCtx.clearRect(0, 0, 512, 256);
+      cCtx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      for (let i = 0; i < 25; i++) {
+        cCtx.beginPath();
+        cCtx.arc(Math.random() * 512, Math.random() * 256, 15 + Math.random() * 35, 0, Math.PI * 2);
+        cCtx.fill();
+      }
+    }
+    const cloudTexture = new THREE.CanvasTexture(cloudCanvas);
+    const cloudMat = new THREE.MeshStandardMaterial({
+      map: cloudTexture,
+      transparent: true,
+      opacity: 0.5,
+      blending: THREE.AdditiveBlending
+    });
+    const cloudMesh = new THREE.Mesh(cloudGeo, cloudMat);
+    scene.add(cloudMesh);
 
     // Multiple Revolving Satellites Setup
     const satellitesData = [

@@ -10,6 +10,7 @@ export const ScenarioSection: React.FC = () => {
   ]);
 
   const [newScenarioName, setNewScenarioName] = useState('');
+  const [scenarioSuccess, setScenarioSuccess] = useState(false);
 
   const handleAddScenario = () => {
     if (!newScenarioName.trim()) return;
@@ -27,6 +28,8 @@ export const ScenarioSection: React.FC = () => {
       }
     ]);
     setNewScenarioName('');
+    setScenarioSuccess(true);
+    setTimeout(() => setScenarioSuccess(false), 4000);
   };
 
   const handleDelete = (id: number) => {
@@ -58,6 +61,13 @@ export const ScenarioSection: React.FC = () => {
             Evaluate how varying payload mass, fuel capacity, and atmospheric constraints impacts optimization objectives.
           </p>
         </div>
+
+        {scenarioSuccess && (
+          <div className="max-w-4xl mx-auto mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center space-x-3 shadow-xs animate-fade-in">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <span className="text-xs sm:text-sm font-semibold">New scenario successfully created and simulated! Results updated in comparison table & chart.</span>
+          </div>
+        )}
 
         {/* Add Scenario Bar */}
         <div className="max-w-4xl mx-auto mb-8 bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
