@@ -17,7 +17,6 @@ import { FinalPlanSection } from './components/FinalPlanSection';
 import { WeatherSection } from './components/WeatherSection';
 import { RiskSection } from './components/RiskSection';
 import { ScenarioSection } from './components/ScenarioSection';
-import { SensitivitySection } from './components/SensitivitySection';
 import { HistoryReportSection } from './components/HistoryReportSection';
 import { AboutSection } from './components/AboutSection';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
@@ -54,7 +53,7 @@ export default function App() {
           setTimeout(() => setLastActionToast(null), 3500);
         } else if (e.key.toLowerCase() === 'e') {
           e.preventDefault();
-          const elem = document.getElementById('step-20-report');
+          const elem = document.getElementById('step-19-report');
           if (elem) elem.scrollIntoView({ behavior: 'smooth' });
           setLastActionToast('Keyboard Shortcut: Jumped to Export Report (Ctrl+E)');
           setTimeout(() => setLastActionToast(null), 3500);
@@ -113,7 +112,6 @@ export default function App() {
       <RiskSection />
       <ScenarioSection />
       <LiveRocketSimulation />
-      <SensitivitySection />
       <HistoryReportSection result={optimizationResult} params={missionParams} />
 
       <AboutSection />

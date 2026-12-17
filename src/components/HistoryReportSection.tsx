@@ -106,13 +106,13 @@ System: Qiskit Aer QAOA + SciPy Classical Baseline + ISRO SDSC SHAR Telemetry
   const comparedRunsData = historyRuns.filter(r => selectedRunIds.includes(r.id));
 
   return (
-    <section id="step-20-report" className="py-10 bg-white border-b border-slate-200">
+    <section id="step-19-report" className="py-10 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center max-w-3xl mx-auto mb-6">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold mb-2">
             <FileText className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Step 20: Mission History, Compare & PDF Reporting</span>
+            <span>Step 19: Mission History, Compare & PDF Reporting</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Optimization Run History & Side-by-Side Comparison</h2>
           <p className="text-slate-600 mt-1 text-xs sm:text-sm">
