@@ -21,6 +21,37 @@ export const LiveRocketSimulation: React.FC = () => {
   const [stage, setStage] = useState<'Pad' | 'Stage 1 Burn' | 'Booster Separation' | 'Fairing Jettison' | 'Stage 2 Burn' | 'Orbit Insertion'>('Pad');
   const [fuelPercentage, setFuelPercentage] = useState(100);
 
+  const [telemPos, setTelemPos] = useState({ x: 0, y: 0 });
+  const [stagePos, setStagePos] = useState({ x: 0, y: 0 });
+  const [draggingTelem, setDraggingTelem] = useState(false);
+  const [draggingStage, setDraggingStage] = useState(false);
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+
+  const handleTelemMouseDown = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setDraggingTelem(true);
+    setDragOffset({ x: e.clientX - telemPos.x, y: e.clientY - telemPos.y });
+  };
+
+  const handleStageMouseDown = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setDraggingStage(true);
+    setDragOffset({ x: e.clientX - stagePos.x, y: e.clientY - stagePos.y });
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (draggingTelem) {
+      setTelemPos({ x: e.clientX - dragOffset.x, y: e.clientY - dragOffset.y });
+    } else if (draggingStage) {
+      setStagePos({ x: e.clientX - dragOffset.x, y: e.clientY - dragOffset.y });
+    }
+  };
+
+  const handleMouseUp = () => {
+    setDraggingTelem(false);
+    setDraggingStage(false);
+  };
+
   // Three.js refs for animation updates
   const rocketGroupRef = useRef<THREE.Group | null>(null);
   const earthMeshRef = useRef<THREE.Mesh | null>(null);
@@ -727,19 +758,22 @@ export const LiveRocketSimulation: React.FC = () => {
         <div className="bg-slate-900 text-white p-4 rounded-2xl border border-slate-800 shadow-xl mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center space-x-2">
             <button
-              onClick={handleStart}
-              className="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all shadow-sm cursor-pointer"
+              onClick={() => setIsRunning(prev => !prev)}
+              className={`px-4 py-2 rounded-xl text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all shadow-sm cursor-pointer ${
+                isRunning ? 'bg-amber-600 hover:bg-amber-500' : 'bg-blue-700 hover:bg-blue-600'
+              }`}
             >
-              <Play className="w-4 h-4 fill-white" />
-              <span>Play</span>
-            </button>
-
-            <button
-              onClick={handlePause}
-              className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all shadow-sm cursor-pointer"
-            >
-              <Pause className="w-4 h-4 fill-white" />
-              <span>Pause</span>
+              {isRunning ? (
+                <>
+                  <Pause className="w-4 h-4 fill-white" />
+                  <span>Pause</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-4 h-4 fill-white" />
+                  <span>Play</span>
+                </>
+              )}
             </button>
 
             <button
@@ -795,12 +829,34 @@ export const LiveRocketSimulation: React.FC = () => {
         {/* Simulation Canvas / 3D Viewport & HUD Overlay */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-8">
           
-          <div className="lg:col-span-7 bg-slate-950 rounded-2xl border border-slate-800 p-4 shadow-xl relative overflow-hidden">
+          <div 
+            className="lg:col-span-7 bg-slate-950 rounded-2xl border border-slate-800 p-4 shadow-xl relative overflow-hidden select-none"
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseUp}
+          >
             
             {/* Aerospace HUD Overlay */}
             <div className="absolute inset-0 pointer-events-none p-6 flex flex-col justify-between z-10">
               <div className="flex justify-between items-start">
-                <div className="bg-slate-900/80 backdrop-blur-md px-4 py-2 rounded-xl border border-cyan-500/30 text-cyan-400 font-mono text-xs space-y-1 shadow-lg">
+                <div 
+                  onMouseDown={handleTelemMouseDown}
+                  onTouchStart={(e) => {
+                    if (e.touches[0]) {
+                      setDraggingTelem(true);
+                      setDragOffset({ x: e.touches[0].clientX - telemPos.x, y: e.touches[0].clientY - telemPos.y });
+                    }
+                  }}
+                  onTouchMove={(e) => {
+                    if (draggingTelem && e.touches[0]) {
+                      setTelemPos({ x: e.touches[0].clientX - dragOffset.x, y: e.touches[0].clientY - dragOffset.y });
+                    }
+                  }}
+                  onTouchEnd={() => setDraggingTelem(false)}
+                  className="bg-slate-900/90 backdrop-blur-md px-4 py-2 rounded-xl border border-cyan-500/30 text-cyan-400 font-mono text-xs space-y-1 shadow-lg pointer-events-auto cursor-grab active:cursor-grabbing z-20"
+                  style={{ transform: `translate(${telemPos.x}px, ${telemPos.y}px)` }}
+                  title="Drag to reposition TELEM"
+                >
                   <div className="flex items-center space-x-2">
                     <div className={`w-2.5 h-2.5 rounded-full ${isRunning ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></div>
                     <span className="font-bold tracking-wider">TELEM: ACTIVE FLIGHT</span>
@@ -809,7 +865,24 @@ export const LiveRocketSimulation: React.FC = () => {
                   <div>VEL: <span className="text-white font-bold">{velocity.toFixed(2)} km/s</span></div>
                 </div>
 
-                <div className="bg-slate-900/80 backdrop-blur-md px-4 py-2 rounded-xl border border-blue-500/30 text-blue-300 font-mono text-xs text-right space-y-1 shadow-lg">
+                <div 
+                  onMouseDown={handleStageMouseDown}
+                  onTouchStart={(e) => {
+                    if (e.touches[0]) {
+                      setDraggingStage(true);
+                      setDragOffset({ x: e.touches[0].clientX - stagePos.x, y: e.touches[0].clientY - stagePos.y });
+                    }
+                  }}
+                  onTouchMove={(e) => {
+                    if (draggingStage && e.touches[0]) {
+                      setStagePos({ x: e.touches[0].clientX - dragOffset.x, y: e.touches[0].clientY - dragOffset.y });
+                    }
+                  }}
+                  onTouchEnd={() => setDraggingStage(false)}
+                  className="bg-slate-900/90 backdrop-blur-md px-4 py-2 rounded-xl border border-blue-500/30 text-blue-300 font-mono text-xs text-right space-y-1 shadow-lg pointer-events-auto cursor-grab active:cursor-grabbing z-20"
+                  style={{ transform: `translate(${stagePos.x}px, ${stagePos.y}px)` }}
+                  title="Drag to reposition STAGE"
+                >
                   <div className="font-bold text-cyan-300">STAGE: {stage}</div>
                   <div>ACC: <span className="text-white font-bold">{acceleration.toFixed(1)} m/s²</span></div>
                   <div>FUEL: <span className="text-emerald-400 font-bold">{fuelPercentage.toFixed(0)}%</span></div>
