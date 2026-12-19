@@ -1,7 +1,7 @@
 import React from 'react';
-import { Atom, Cpu, Zap, Activity } from 'lucide-react';
+import { Atom, Cpu, Zap } from 'lucide-react';
 import { OptimizationResult } from '../types';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, LineChart, Line } from 'recharts';
+import { BlochSphere3D } from './BlochSphere3D';
 
 interface QaoaSectionProps {
   result: OptimizationResult | null;
@@ -86,16 +86,26 @@ export const QaoaSection: React.FC<QaoaSectionProps> = ({ result }) => {
               <Cpu className="w-5 h-5 text-cyan-400" />
               <h3 className="text-base font-bold text-white">Qiskit Quantum Circuit Diagram (Depth p={qaoa.depth})</h3>
             </div>
-            <span className="text-xs font-mono text-slate-400">4 Qubits | 2048 Shots</span>
+            <span className="text-xs font-mono text-slate-400">12 Qubits | 2048 Shots</span>
           </div>
 
-          <div className="bg-slate-900 p-4 rounded-xl font-mono text-xs text-cyan-300 overflow-x-auto space-y-2">
-            <div>q_0: ──H──■──────────────────RX(2&beta;_0)──■──────────────────RX(2&beta;_1)──[M]</div>
-            <div>q_1: ──H──■──■───────────────RX(2&beta;_0)──■──■───────────────RX(2&beta;_1)──[M]</div>
-            <div>q_2: ──H─────■──■────────────RX(2&beta;_0)─────■──■────────────RX(2&beta;_1)──[M]</div>
-            <div>q_3: ──H────────■───────────RX(2&beta;_0)────────■───────────RX(2&beta;_1)──[M]</div>
+          <div className="bg-slate-900 p-4 rounded-xl font-mono text-xs text-cyan-300 overflow-x-auto space-y-1 max-h-64">
+            {Array.from({ length: 12 }, (_, i) => (
+              <div key={i}>
+                q_{i < 10 ? ` ${i}` : i}: ──H──{i % 2 === 0 ? '■──────────────────' : '──■───────────────'}RX(2&beta;_0)──{i % 3 === 0 ? '■──────────────────' : '────■──────────────'}RX(2&beta;_1)──[M]
+              </div>
+            ))}
             <div className="text-slate-500 pt-1">Legend: H = Hadamard, RZZ(&gamma;) = Cost Unitary, RX(2&beta;) = Mixer Unitary, [M] = Measurement</div>
           </div>
+        </div>
+
+        {/* Interactive 3D Bloch Sphere Visualization */}
+        <div className="mb-10">
+          <BlochSphere3D
+            optimalGamma={qaoa.optimalGamma}
+            optimalBeta={qaoa.optimalBeta}
+            depth={qaoa.depth}
+          />
         </div>
 
       </div>
