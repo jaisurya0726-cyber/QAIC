@@ -22,17 +22,14 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
     thrust: 19000,
     specificImpulse: 345,
     launchAngle: 85.0,
-    launchAltitude: 0.0,
     initialAltitude: 0,
     targetAltitude: 550,
-    initialVelocity: 0.1,
     targetVelocity: 7.82,
     deltaV: 9.4,
     launchWindow: '11:15 IST',
     windSpeed: 4.2,
     temperature: 26.5,
     launchCost: 98.5,
-    riskScore: 2.4,
     inclination: 28.5,
     fuelWeight: 0.4,
     costWeight: 0.3,
@@ -66,15 +63,12 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
             thrust: Number(row.thrust || row['Thrust'] || prev.thrust),
             specificImpulse: Number(row.specificImpulse || row['Specific Impulse'] || prev.specificImpulse),
             launchAngle: Number(row.launchAngle || row['Launch Angle'] || prev.launchAngle),
-            launchAltitude: Number(row.launchAltitude || row['Launch Altitude'] || prev.launchAltitude),
-            initialVelocity: Number(row.initialVelocity || row['Initial Velocity'] || prev.initialVelocity),
             targetAltitude: Number(row.targetAltitude || row['Target Altitude'] || prev.targetAltitude),
             deltaV: Number(row.deltaV || row['Delta-V'] || prev.deltaV),
             launchWindow: String(row.launchWindow || row['Launch Window'] || prev.launchWindow),
             windSpeed: Number(row.windSpeed || row['Wind Speed'] || prev.windSpeed),
             temperature: Number(row.temperature || row['Temperature'] || prev.temperature),
             launchCost: Number(row.launchCost || row['Launch Cost'] || prev.launchCost),
-            riskScore: Number(row.riskScore || row['Risk Score'] || prev.riskScore),
           }));
           setCsvUploadStatus('CSV parameters successfully imported and form updated!');
           setTimeout(() => setCsvUploadStatus(null), 5000);
@@ -104,17 +98,14 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
       thrust: 19000,
       specificImpulse: 345,
       launchAngle: 85.0,
-      launchAltitude: 0.0,
       initialAltitude: 0,
       targetAltitude: 550,
-      initialVelocity: 0.1,
       targetVelocity: 7.82,
       deltaV: 9.4,
       launchWindow: '11:15 IST',
       windSpeed: 4.2,
       temperature: 26.5,
       launchCost: 98.5,
-      riskScore: 2.4,
       inclination: 28.5,
       fuelWeight: 0.4,
       costWeight: 0.3,
@@ -153,7 +144,7 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
       const fuelMass = params?.fuelMass || 555000;
       const payloadMass = params?.payloadMass || 7800;
       const baseCost = params?.launchCost || 98.5;
-      const baseRisk = params?.riskScore || 2.4;
+      const baseRisk = 2.4;
       const deltaV = params?.deltaV || 9.4;
 
       const classicalFuel = Math.max(50, Math.round((fuelMass * 0.0008 * (1 + deltaV / 20) - fuelWeight * 20) * 10) / 10);
@@ -401,28 +392,7 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">7. Launch Altitude (m)</label>
-                <span className="text-[10px] text-slate-500 block mb-1">Launch-site elevation</span>
-                <input
-                  type="number"
-                  value={params.launchAltitude}
-                  onChange={(e) => handleChange('launchAltitude', Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 bg-white font-mono"
-                />
-              </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">8. Initial Velocity (km/s)</label>
-                <span className="text-[10px] text-slate-500 block mb-1">Initial rocket velocity</span>
-                <input
-                  type="number"
-                  step="0.01"
-                  value={params.initialVelocity}
-                  onChange={(e) => handleChange('initialVelocity', Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 bg-white font-mono"
-                />
-              </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-0.5">9. Target Altitude (km)</label>
@@ -499,22 +469,7 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">15. Risk Score (%)</label>
-                <span className="text-[10px] text-slate-500 block mb-1">Estimated mission risk</span>
-                <input
-                  type="number"
-                  step="0.1"
-                  value={params.riskScore}
-                  onChange={(e) => handleChange('riskScore', Number(e.target.value))}
-                  className={`w-full px-3 py-2 rounded-xl border text-xs text-slate-800 bg-white font-mono ${
-                    params.riskScore > 25 ? 'border-amber-500 bg-amber-50/30' : 'border-slate-300'
-                  }`}
-                />
-                {params.riskScore > 25 && (
-                  <span className="text-[10px] text-amber-600 font-semibold block mt-1">⚠️ Elevated mission risk (&gt;25%).</span>
-                )}
-              </div>
+
             </div>
           </div>
 

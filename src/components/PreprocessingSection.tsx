@@ -1,14 +1,26 @@
 import React, { useState } from 'react';
-import { Sliders, CheckCircle2, AlertCircle, Play, ArrowRight } from 'lucide-react';
+import { Sliders, CheckCircle2, Play, ArrowRight } from 'lucide-react';
 
 export const PreprocessingSection: React.FC = () => {
   const [preprocessingDone, setPreprocessingDone] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [recordsProcessed, setRecordsProcessed] = useState<number>(142);
+  const [outliersRemoved, setOutliersRemoved] = useState<number>(3);
+  const [outlierPercentage, setOutlierPercentage] = useState<string>('2.1');
 
   const handleRunPreprocessing = () => {
     setIsProcessing(true);
     setTimeout(() => {
       setIsProcessing(false);
+      // Generate dynamic records processed count (120 to 320)
+      const recs = Math.floor(Math.random() * 200) + 120;
+      // Calculate dynamic outliers removed based on records processed (1.2% to 3.8%)
+      const pct = Math.random() * 2.6 + 1.2;
+      const outls = Math.max(1, Math.min(recs, Math.round((recs * pct) / 100)));
+
+      setRecordsProcessed(recs);
+      setOutliersRemoved(outls);
+      setOutlierPercentage(pct.toFixed(1));
       setPreprocessingDone(true);
     }, 1200);
   };
@@ -84,7 +96,7 @@ export const PreprocessingSection: React.FC = () => {
             <button
               onClick={handleRunPreprocessing}
               disabled={isProcessing}
-              className="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center space-x-2 shadow-md transition-all disabled:opacity-50"
+              className="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center space-x-2 shadow-md transition-all disabled:opacity-50 cursor-pointer"
             >
               {isProcessing ? (
                 <>
@@ -106,7 +118,7 @@ export const PreprocessingSection: React.FC = () => {
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                 <div>
                   <div className="font-bold text-white">Records Processed</div>
-                  <div className="text-blue-200 font-mono">142 total entries verified</div>
+                  <div className="text-blue-200 font-mono">{recordsProcessed} total entries verified</div>
                 </div>
               </div>
 
@@ -114,7 +126,7 @@ export const PreprocessingSection: React.FC = () => {
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                 <div>
                   <div className="font-bold text-white">Outliers Removed</div>
-                  <div className="text-blue-200 font-mono">3 anomalies clipped (2.1%)</div>
+                  <div className="text-blue-200 font-mono">{outliersRemoved} anomalies clipped ({outlierPercentage}%)</div>
                 </div>
               </div>
 

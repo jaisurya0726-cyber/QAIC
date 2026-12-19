@@ -48,7 +48,7 @@ async function startServer() {
     const fuelMass = params?.fuelMass || 555000;
     const payloadMass = params?.payloadMass || 7800;
     const baseCost = params?.launchCost || 98.5;
-    const baseRisk = params?.riskScore || 2.4;
+    const baseRisk = 2.4;
     const deltaV = params?.deltaV || 9.4;
 
     const classicalFuel = Math.max(50, Math.round((fuelMass * 0.0008 * (1 + deltaV / 20) - fuelWeight * 20) * 10) / 10);
