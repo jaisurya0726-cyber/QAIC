@@ -18,23 +18,35 @@ export const isroHistoricalMissions: IsroMissionRecord[] = [
     vehicle: 'LVM3-M4',
     launchDate: '2023-07-14',
     launchPad: 'SDSC SHAR - Second Launch Pad (SLP)',
-    payloadName: 'Vikram Lander & Pragyan Rover',
+    payloadName: 'Propulsion Module, Vikram Lander, Pragyan Rover',
     payloadMassKg: 3900,
-    targetOrbit: 'Lunar South Pole Injection',
+    targetOrbit: 'Lunar Transfer Orbit (LTO)',
     status: 'SUCCESS',
-    significance: 'First successful soft landing near the lunar south pole.'
+    significance: 'Lunar Exploration mission with successful soft landing near lunar south pole (India / ISRO).'
   },
   {
     id: 'im-2',
+    missionName: 'Starlink Group-6',
+    vehicle: 'Falcon 9',
+    launchDate: '2023-05-22',
+    launchPad: 'Kennedy Space Center LC-39A',
+    payloadName: 'Starlink Communication Satellites (22 Sats)',
+    payloadMassKg: 17600,
+    targetOrbit: 'Low Earth Orbit (LEO)',
+    status: 'SUCCESS',
+    significance: 'Satellite Deployment mission of 22 Starlink V2 Mini satellites (USA / SpaceX).'
+  },
+  {
+    id: 'im-3',
     missionName: 'Aditya-L1',
-    vehicle: 'PSLV-C57',
+    vehicle: 'PSLV-XL (PSLV-C57)',
     launchDate: '2023-09-02',
     launchPad: 'SDSC SHAR - First Launch Pad (FLP)',
-    payloadName: 'Solar Coronagraph & Payloads',
-    payloadMassKg: 1475,
-    targetOrbit: 'Sun-Earth Lagrange Point 1 (L1)',
+    payloadName: 'Aditya-L1 solar observatory with seven scientific instruments',
+    payloadMassKg: 1480.7,
+    targetOrbit: 'Sun-Earth L1 Halo Orbit',
     status: 'SUCCESS',
-    significance: 'First Indian space-based solar observatory mission.'
+    significance: 'Solar Observation observatory mission at Sun-Earth Lagrange Point 1 (India / ISRO).'
   },
   {
     id: 'im-3',

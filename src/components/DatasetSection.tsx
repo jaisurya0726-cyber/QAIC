@@ -6,15 +6,29 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGri
 
 interface DatasetSectionProps {
   onRunOptimizationOnColumn?: (columnName: string) => void;
+  onSelectMission?: (missionName: string, payloadMass: number, targetOrbit: string) => void;
 }
 
-export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizationOnColumn }) => {
-  const [activeTab, setActiveTab] = useState<'rockets' | 'payloads' | 'windows' | 'trajectories' | 'constraints' | 'isroMissions'>('rockets');
+export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizationOnColumn, onSelectMission }) => {
+  const [activeTab, setActiveTab] = useState<'rockets' | 'payloads' | 'windows' | 'trajectories' | 'constraints' | 'isroMissions'>('payloads');
   const [searchTerm, setSearchTerm] = useState('');
   const [uploadSuccess, setUploadSuccess] = useState(false);
   const [selectedColumn, setSelectedColumn] = useState<string | null>(null);
   const [optimizationStatus, setOptimizationStatus] = useState<string | null>(null);
+  const [selectedMissionNotification, setSelectedMissionNotification] = useState<string | null>(null);
   const [showVisualizations, setShowVisualizations] = useState(false);
+
+  const handleSelectMissionItem = (name: string, mass: number, targetOrbit: string) => {
+    if (onSelectMission) {
+      onSelectMission(name, mass, targetOrbit);
+    }
+    setSelectedMissionNotification(`Selected "${name}" (${mass} kg, ${targetOrbit}). Optimization preview updated immediately!`);
+    const elem = document.getElementById('parameters');
+    if (elem) {
+      elem.scrollIntoView({ behavior: 'smooth' });
+    }
+    setTimeout(() => setSelectedMissionNotification(null), 5000);
+  };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -109,6 +123,13 @@ export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizatio
           <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center space-x-3 animate-fade-in">
             <CheckCircle className="w-5 h-5 text-emerald-600" />
             <span className="text-xs sm:text-sm font-semibold">Dataset uploaded and validated successfully! 120 new records ingested.</span>
+          </div>
+        )}
+
+        {selectedMissionNotification && (
+          <div className="mb-6 p-4 rounded-xl bg-blue-900 border border-blue-700 text-cyan-200 flex items-center space-x-3 shadow-xl animate-fade-in">
+            <CheckCircle className="w-5 h-5 text-cyan-400 shrink-0" />
+            <span className="text-xs sm:text-sm font-semibold">{selectedMissionNotification}</span>
           </div>
         )}
 
@@ -275,21 +296,34 @@ export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizatio
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
-                  {filteredPayloads.map((p) => (
-                    <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="p-3.5 font-bold text-slate-900">{p.satelliteName}</td>
-                      <td className="p-3.5 font-mono">{p.mass.toLocaleString()} kg</td>
-                      <td className="p-3.5 font-mono">{p.volume} m³</td>
-                      <td className="p-3.5 font-semibold text-indigo-800">{p.targetOrbit}</td>
-                      <td className="p-3.5">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          p.priority === 'Critical' ? 'bg-red-100 text-red-800' : p.priority === 'High' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'
-                        }`}>{p.priority}</span>
-                      </td>
-                      <td className="p-3.5 font-medium">{p.readinessStatus}</td>
-                      <td className="p-3.5 font-mono font-bold text-slate-900">${p.value}M</td>
-                    </tr>
-                  ))}
+                  {filteredPayloads.map((p) => {
+                    const isFeatured = p.satelliteName.includes('Chandrayaan-3') || p.satelliteName.includes('Starlink') || p.satelliteName.includes('Aditya-L1');
+                    return (
+                      <tr 
+                        key={p.id} 
+                        onClick={() => isFeatured && handleSelectMissionItem(p.satelliteName, p.mass, p.targetOrbit)}
+                        className={`transition-colors ${isFeatured ? 'bg-blue-50/90 border-l-4 border-blue-700 cursor-pointer hover:bg-blue-100/80 shadow-xs' : 'hover:bg-slate-50/80'}`}
+                        title={isFeatured ? "Click to load and run optimization for this featured mission!" : ""}
+                      >
+                        <td className="p-3.5 font-bold text-slate-900 flex items-center space-x-2">
+                          <span>{p.satelliteName}</span>
+                          {isFeatured && (
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-900 text-cyan-300">⭐ Featured Mission</span>
+                          )}
+                        </td>
+                        <td className="p-3.5 font-mono">{p.mass.toLocaleString()} kg</td>
+                        <td className="p-3.5 font-mono">{p.volume} m³</td>
+                        <td className="p-3.5 font-semibold text-indigo-800">{p.targetOrbit}</td>
+                        <td className="p-3.5">
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                            p.priority === 'Critical' ? 'bg-red-100 text-red-800' : p.priority === 'High' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'
+                          }`}>{p.priority}</span>
+                        </td>
+                        <td className="p-3.5 font-medium">{p.readinessStatus}</td>
+                        <td className="p-3.5 font-mono font-bold text-slate-900">${p.value}M</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             )}
@@ -347,22 +381,35 @@ export const DatasetSection: React.FC<DatasetSectionProps> = ({ onRunOptimizatio
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
-                  {filteredIsroMissions.map((im) => (
-                    <tr key={im.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="p-3.5 font-bold text-slate-900">{im.missionName}</td>
-                      <td className="p-3.5 font-semibold text-blue-900">{im.vehicle}</td>
-                      <td className="p-3.5 font-mono">{im.launchDate}</td>
-                      <td className="p-3.5 text-slate-600">{im.launchPad}</td>
-                      <td className="p-3.5 font-medium">{im.payloadName}</td>
-                      <td className="p-3.5 font-mono">{im.payloadMassKg.toLocaleString()} kg</td>
-                      <td className="p-3.5 font-semibold text-indigo-800">{im.targetOrbit}</td>
-                      <td className="p-3.5">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          im.status === 'SUCCESS' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'
-                        }`}>{im.status}</span>
-                      </td>
-                    </tr>
-                  ))}
+                  {filteredIsroMissions.map((im) => {
+                    const isFeatured = im.missionName.includes('Chandrayaan-3') || im.missionName.includes('Starlink') || im.missionName.includes('Aditya-L1');
+                    return (
+                      <tr 
+                        key={im.id}
+                        onClick={() => isFeatured && handleSelectMissionItem(im.missionName, im.payloadMassKg, im.targetOrbit)}
+                        className={`transition-colors ${isFeatured ? 'bg-blue-50/90 border-l-4 border-blue-700 cursor-pointer hover:bg-blue-100/80 shadow-xs' : 'hover:bg-slate-50/80'}`}
+                        title={isFeatured ? "Click to load and run optimization for this featured mission!" : ""}
+                      >
+                        <td className="p-3.5 font-bold text-slate-900 flex items-center space-x-2">
+                          <span>{im.missionName}</span>
+                          {isFeatured && (
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-900 text-cyan-300">⭐ Featured Mission</span>
+                          )}
+                        </td>
+                        <td className="p-3.5 font-semibold text-blue-900">{im.vehicle}</td>
+                        <td className="p-3.5 font-mono">{im.launchDate}</td>
+                        <td className="p-3.5 text-slate-600">{im.launchPad}</td>
+                        <td className="p-3.5 font-medium">{im.payloadName}</td>
+                        <td className="p-3.5 font-mono">{im.payloadMassKg.toLocaleString()} kg</td>
+                        <td className="p-3.5 font-semibold text-indigo-800">{im.targetOrbit}</td>
+                        <td className="p-3.5">
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                            im.status === 'SUCCESS' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'
+                          }`}>{im.status}</span>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             )}

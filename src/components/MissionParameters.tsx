@@ -7,9 +7,10 @@ import { MissionParameters, OptimizationResult } from '../types';
 interface MissionParametersProps {
   onOptimize: (results: OptimizationResult, params: MissionParameters) => void;
   optimizationResult?: OptimizationResult | null;
+  selectedMission?: { name: string; payloadMass: number; targetOrbit: string } | null;
 }
 
-export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOptimize, optimizationResult }) => {
+export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOptimize, optimizationResult, selectedMission }) => {
   const [params, setParams] = useState<MissionParameters>({
     rocketId: mockRockets[0].id,
     payloadId: mockPayloads[0].id,
@@ -44,6 +45,103 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
   const [successMessage, setSuccessMessage] = useState(false);
   const [csvUploadStatus, setCsvUploadStatus] = useState<string | null>(null);
   const [outputTab, setOutputTab] = useState<'summary' | 'classical' | 'qubo' | 'qaoa' | 'validation'>('summary');
+
+  React.useEffect(() => {
+    if (selectedMission) {
+      const matchedPayload = mockPayloads.find(p => p.satelliteName.toLowerCase().includes(selectedMission.name.toLowerCase()));
+      const updatedParams: MissionParameters = {
+        ...params,
+        payloadId: matchedPayload ? matchedPayload.id : params.payloadId,
+        payloadMass: selectedMission.payloadMass,
+        targetOrbit: selectedMission.targetOrbit,
+        targetAltitude: selectedMission.targetOrbit.includes('Lunar') ? 384400 : selectedMission.targetOrbit.includes('L1') ? 1500000 : 550,
+        launchCost: selectedMission.payloadMass > 10000 ? 120.5 : 95.0
+      };
+      setParams(updatedParams);
+
+      setIsOptimizing(true);
+      setTimeout(() => {
+        const fuelWeight = updatedParams.fuelWeight || 0.4;
+        const costWeight = updatedParams.costWeight || 0.4;
+        const fuelMass = updatedParams.fuelMass || 555000;
+        const payloadMass = updatedParams.payloadMass;
+        const baseCost = updatedParams.launchCost || 98.5;
+        const baseRisk = 2.4;
+        const deltaV = updatedParams.deltaV || 9.4;
+
+        const classicalFuel = Math.max(50, Math.round((fuelMass * 0.0008 * (1 + deltaV / 20) - fuelWeight * 20) * 10) / 10);
+        const classicalCost = Math.max(10, Math.round((baseCost * (1 + costWeight * 0.15) + payloadMass * 0.001) * 10) / 10);
+        const quantumFuel = Math.max(40, Math.round(classicalFuel * 0.85 * 10) / 10);
+        const quantumCost = Math.max(8, Math.round(classicalCost * 0.89 * 10) / 10);
+        const quantumRisk = Math.max(0.5, Math.round(baseRisk * 0.65 * 10) / 10);
+
+        const autoResult: OptimizationResult = {
+          classical: {
+            objectiveValue: Math.round((classicalFuel * 0.5 + classicalCost * 0.5) * 100) / 100,
+            fuelUsed: classicalFuel,
+            cost: classicalCost,
+            risk: baseRisk,
+            executionTime: 295,
+            iterations: 42,
+            status: 'Converged'
+          },
+          qubo: {
+            variablesCount: 16,
+            termsCount: 120,
+            matrixPreview: [[4.2, -1.5, 0.8, 0.0], [-1.5, 5.1, -2.1, 0.5], [0.8, -2.1, 6.4, -1.2], [0.0, 0.5, -1.2, 3.8]],
+            minEnergy: -45.2
+          },
+          ising: {
+            hamiltonianExpression: `H_C for ${selectedMission.name}: Optimized Pairing`,
+            spinVariables: 16,
+            groundStateEnergy: -53.4
+          },
+          qaoa: {
+            depth: updatedParams.qaoaDepth || 2,
+            optimalGamma: [0.712, 0.845],
+            optimalBeta: [0.342, 0.612],
+            iterations: updatedParams.qaoaIterations || 40,
+            measuredCounts: { '1011': 812, '1001': 540, '1111': 410, '0011': 298 },
+            probabilityDistribution: [
+              { state: '1011', probability: 0.395 },
+              { state: '1001', probability: 0.262 },
+              { state: '1111', probability: 0.198 },
+              { state: '0011', probability: 0.145 }
+            ],
+            energyConvergence: [
+              { iteration: 1, energy: -14.2 },
+              { iteration: 10, energy: -26.5 },
+              { iteration: 20, energy: -39.8 },
+              { iteration: 30, energy: -48.9 },
+              { iteration: 40, energy: -53.4 }
+            ],
+            bestSolution: `1011 (Optimal Launch Window for ${selectedMission.name})`,
+            objectiveValue: Math.round((quantumFuel * 0.5 + quantumCost * 0.5) * 100) / 100,
+            fuelUsed: quantumFuel,
+            cost: quantumCost,
+            risk: quantumRisk,
+            executionTime: 780,
+            quantumSpeedupFactor: 1.32
+          },
+          validation: {
+            fuelFeasible: true,
+            payloadFeasible: true,
+            orbitFeasible: true,
+            launchWindowValid: true,
+            velocityValid: true,
+            accelerationValid: true,
+            safetyValid: true,
+            budgetValid: true,
+            overallStatus: 'PASSED'
+          }
+        };
+
+        onOptimize(autoResult, updatedParams);
+        setIsOptimizing(false);
+        setSuccessMessage(true);
+      }, 350);
+    }
+  }, [selectedMission]);
 
   const handleCsvUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

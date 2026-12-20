@@ -27,12 +27,17 @@ import { Command, X } from 'lucide-react';
 export default function App() {
   const [optimizationResult, setOptimizationResult] = useState<OptimizationResult | null>(null);
   const [missionParams, setMissionParams] = useState<MissionParameters | null>(null);
+  const [selectedMission, setSelectedMission] = useState<{ name: string; payloadMass: number; targetOrbit: string } | null>(null);
   const [showShortcutToast, setShowShortcutToast] = useState(true);
   const [lastActionToast, setLastActionToast] = useState<string | null>(null);
 
   const handleOptimize = (result: OptimizationResult, params: MissionParameters) => {
     setOptimizationResult(result);
     setMissionParams(params);
+  };
+
+  const handleSelectMission = (name: string, payloadMass: number, targetOrbit: string) => {
+    setSelectedMission({ name, payloadMass, targetOrbit });
   };
 
   // Global Keyboard Shortcut Manager
@@ -95,10 +100,10 @@ export default function App() {
 
       <HeroSection />
       <WorkflowSection />
-      <DatasetSection />
+      <DatasetSection onSelectMission={handleSelectMission} />
       <PreprocessingSection />
       <CodeWorkspace />
-      <MissionParametersPanel onOptimize={handleOptimize} optimizationResult={optimizationResult} />
+      <MissionParametersPanel onOptimize={handleOptimize} optimizationResult={optimizationResult} selectedMission={selectedMission} />
       <ClassicalOptSection result={optimizationResult} />
       <QuboSection result={optimizationResult} />
       <QaoaSection result={optimizationResult} />

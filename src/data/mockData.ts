@@ -18,7 +18,10 @@ export const mockPayloads: PayloadRecord[] = [
   { id: 'p4', satelliteName: 'RISAT-1B Radar Earth Observation', mass: 1850, volume: 28, targetOrbit: 'SSO (550 km)', priority: 'High', readinessStatus: 'Ready', value: 110.0 },
   { id: 'p5', satelliteName: 'Starlink Gen2 Batch (22 Sats)', mass: 17600, volume: 85, targetOrbit: 'LEO', priority: 'High', readinessStatus: 'Ready', value: 35.0 },
   { id: 'p6', satelliteName: 'James Webb Space Telescope M2', mass: 6500, volume: 120, targetOrbit: 'Sun-Earth L2', priority: 'Critical', readinessStatus: 'Ready', value: 10000.0 },
-  { id: 'p7', satelliteName: 'GPS III Operational Satellite SV12', mass: 4335, volume: 32, targetOrbit: 'MEO', priority: 'Critical', readinessStatus: 'Testing', value: 550.0 }
+  { id: 'p7', satelliteName: 'GPS III Operational Satellite SV12', mass: 4335, volume: 32, targetOrbit: 'MEO', priority: 'Critical', readinessStatus: 'Testing', value: 550.0 },
+  { id: 'p8', satelliteName: 'Chandrayaan-3 (Propulsion, Lander & Rover)', mass: 3900, volume: 55, targetOrbit: 'Lunar Transfer Orbit (LTO)', priority: 'Critical', readinessStatus: 'Ready', value: 380.0 },
+  { id: 'p9', satelliteName: 'Starlink Group-6 (22 Satellites Batch)', mass: 17600, volume: 85, targetOrbit: 'Low Earth Orbit (LEO)', priority: 'High', readinessStatus: 'Ready', value: 120.0 },
+  { id: 'p10', satelliteName: 'Aditya-L1 Solar Observatory (7 Instruments)', mass: 1480.7, volume: 22, targetOrbit: 'Sun-Earth L1 Halo Orbit', priority: 'Critical', readinessStatus: 'Ready', value: 95.0 }
 ];
 
 export const mockLaunchWindows: LaunchWindowRecord[] = [
