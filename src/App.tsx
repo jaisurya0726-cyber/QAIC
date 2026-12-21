@@ -13,6 +13,7 @@ import { QaoaSection } from './components/QaoaSection';
 import { MeasurementSection } from './components/MeasurementSection';
 import { ValidationSection } from './components/ValidationSection';
 import { ComparisonSection } from './components/ComparisonSection';
+import { RocketPayloadComparison } from './components/RocketPayloadComparison';
 import { FinalPlanSection } from './components/FinalPlanSection';
 import { WeatherSection } from './components/WeatherSection';
 import { RiskSection } from './components/RiskSection';
@@ -110,6 +111,7 @@ export default function App() {
       <MeasurementSection result={optimizationResult} />
       <ValidationSection result={optimizationResult} />
       <ComparisonSection result={optimizationResult} />
+      <RocketPayloadComparison />
       <FinalPlanSection result={optimizationResult} params={missionParams} />
       
       {/* Advanced Modules Steps 15 - 20 */}
