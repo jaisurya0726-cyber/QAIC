@@ -346,12 +346,12 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
 
         <form onSubmit={handleSubmit} className="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-8 mb-12">
           
-          {/* CSV File Upload Component for 15 Parameters */}
+          {/* CSV File Upload Component for 12 Parameters */}
           <div className="p-5 bg-blue-50/60 rounded-2xl border border-blue-200 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2 text-blue-900 font-bold text-xs uppercase tracking-wider">
                 <FileSpreadsheet className="w-4 h-4 text-blue-700" />
-                <span>Import 15 Parameters via CSV</span>
+                <span>Import 12 Parameters via CSV</span>
               </div>
               <label className="px-4 py-2 bg-blue-900 text-white rounded-xl text-xs font-semibold hover:bg-blue-800 cursor-pointer shadow-xs transition-all flex items-center space-x-1.5">
                 <Upload className="w-3.5 h-3.5" />
@@ -360,7 +360,7 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
               </label>
             </div>
             <p className="text-xs text-slate-600">
-              Upload a CSV file containing headers matching the 15 parameters to automatically update the form state upon successful parsing.
+              Upload a CSV file containing headers matching the 12 parameters to automatically update the form state upon successful parsing.
             </p>
             {csvUploadStatus && (
               <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl text-xs font-semibold flex items-center space-x-2">
@@ -406,11 +406,11 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
             </div>
           </div>
 
-          {/* 15 Essential Mission Parameters */}
+          {/* 12 Key Mission Parameters */}
           <div className="space-y-4">
             <h3 className="text-base font-bold text-slate-900 flex items-center space-x-2 border-b border-slate-100 pb-2">
               <Compass className="w-4 h-4 text-indigo-700" />
-              <span>15 Key Mission Parameters & Specifications</span>
+              <span>12 Key Mission Parameters & Specifications</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -469,18 +469,7 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">5. Specific Impulse (s)</label>
-                <span className="text-[10px] text-slate-500 block mb-1">Engine Efficiency</span>
-                <input
-                  type="number"
-                  value={params.specificImpulse}
-                  onChange={(e) => handleChange('specificImpulse', Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 bg-white font-mono"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">6. Launch Angle (°)</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-0.5">5. Launch Angle (°)</label>
                 <span className="text-[10px] text-slate-500 block mb-1">Rocket Launch Direction</span>
                 <input
                   type="number"
@@ -490,10 +479,19 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
                 />
               </div>
 
-
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-0.5">6. Orbital Inclination (°)</label>
+                <span className="text-[10px] text-slate-500 block mb-1">Launch inclination angle</span>
+                <input
+                  type="number"
+                  value={params.inclination}
+                  onChange={(e) => handleChange('inclination', Number(e.target.value))}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 bg-white font-mono"
+                />
+              </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">9. Target Altitude (km)</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-0.5">7. Target Altitude (km)</label>
                 <span className="text-[10px] text-slate-500 block mb-1">Desired orbital altitude</span>
                 <input
                   type="number"
@@ -504,7 +502,7 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">10. Delta-V (km/s)</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-0.5">8. Delta-V (km/s)</label>
                 <span className="text-[10px] text-slate-500 block mb-1">Required velocity change</span>
                 <input
                   type="number"
@@ -516,7 +514,7 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">11. Launch Window</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-0.5">9. Launch Window</label>
                 <span className="text-[10px] text-slate-500 block mb-1">Suitable launch time</span>
                 <input
                   type="text"
@@ -527,7 +525,7 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">12. Wind Speed (m/s)</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-0.5">10. Wind Speed (m/s)</label>
                 <span className="text-[10px] text-slate-500 block mb-1">Atmospheric wind conditions</span>
                 <input
                   type="number"
@@ -544,7 +542,7 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">13. Temperature (°C)</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-0.5">11. Temperature (°C)</label>
                 <span className="text-[10px] text-slate-500 block mb-1">Weather Conditions</span>
                 <input
                   type="number"
@@ -556,7 +554,7 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-0.5">14. Launch Cost ($M)</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-0.5">12. Launch Cost ($M)</label>
                 <span className="text-[10px] text-slate-500 block mb-1">Estimated mission expenditure</span>
                 <input
                   type="number"
@@ -566,7 +564,6 @@ export const MissionParametersPanel: React.FC<MissionParametersProps> = ({ onOpt
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 bg-white font-mono"
                 />
               </div>
-
 
             </div>
           </div>
